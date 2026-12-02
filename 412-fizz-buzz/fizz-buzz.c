@@ -1,31 +1,34 @@
 #include <stdio.h>
 
-int main()
+char** fizzBuzz(int n, int* returnSize)
 {
-    int n;
+    static char* answer[10001];
+    static char* result[10001];
 
-    printf("Enter a number: ");
-    scanf("%d", &n);
+    *returnSize = n;
 
     for (int i = 1; i <= n; i++)
     {
         if (i % 3 == 0 && i % 5 == 0)
         {
-            printf("FizzBuzz\n");
+            answer[i - 1] = "FizzBuzz";
         }
         else if (i % 3 == 0)
         {
-            printf("Fizz\n");
+            answer[i - 1] = "Fizz";
         }
         else if (i % 5 == 0)
         {
-            printf("Buzz\n");
+            answer[i - 1] = "Buzz";
         }
         else
         {
-            printf("%d\n", i);
+            char* str = result[i - 1];
+            static char numbers[10001][12];
+            sprintf(numbers[i - 1], "%d", i);
+            answer[i - 1] = numbers[i - 1];
         }
     }
 
-    return (0);
+    return answer;
 }

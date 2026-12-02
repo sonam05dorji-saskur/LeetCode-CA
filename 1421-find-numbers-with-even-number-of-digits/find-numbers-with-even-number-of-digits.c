@@ -1,19 +1,37 @@
-int findNumbers(int* nums, int numsSize) {
+#include <stdio.h>
+
+int main()
+{
+    int nums[100], n, i;
     int result = 0;
 
-    for (int i = 0; i < numsSize; i++) {
-        int n = nums[i];
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter array elements: ");
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &nums[i]);
+    }
+
+    for(i = 0; i < n; i++)
+    {
+        int num = nums[i];
         int digits = 0;
 
-        while (n > 0) {
+        while(num > 0)
+        {
             digits++;
-            n = n / 10;
+            num = num / 10;
         }
 
-        if (digits % 2 == 0) {
+        if(digits % 2 == 0)
+        {
             result++;
         }
     }
 
-    return result;
+    printf("Numbers with even digits: %d", result);
+
+    return 0;
 }

@@ -1,15 +1,27 @@
-#include <stdlib.h>
+include <stdio.h>
 
-int* smallerNumbersThanCurrent(int* nums, int numsSize, int* returnSize) {
-    *returnSize = numsSize;
+int main()
+{
+    int nums[100], ans[100];
+    int n, i, j, count;
 
-    int* ans = malloc(numsSize * sizeof(int));
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
 
-    for (int i = 0; i < numsSize; i++) {
-        int count = 0;
+    printf("Enter the array elements: ");
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &nums[i]);
+    }
 
-        for (int j = 0; j < numsSize; j++) {
-            if (nums[j] < nums[i]) {
+    for(i = 0; i < n; i++)
+    {
+        count = 0;
+
+        for(j = 0; j < n; j++)
+        {
+            if(nums[j] < nums[i])
+            {
                 count++;
             }
         }
@@ -17,6 +29,11 @@ int* smallerNumbersThanCurrent(int* nums, int numsSize, int* returnSize) {
         ans[i] = count;
     }
 
-    return ans;
-}
+    printf("Output array: ");
+    for(i = 0; i < n; i++)
+    {
+        printf("%d ", ans[i]);
+    }
 
+    return 0;
+}

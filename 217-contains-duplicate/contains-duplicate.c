@@ -1,27 +1,41 @@
-#include <stdlib.h>
+#include <stdio.h>
 #include <stdbool.h>
 
+int main()
+{
+    int nums[100], n, i;
+    bool duplicate = false;
 
-int compare(const void *a, const void *b) {
-    int x = *(const int *)a;
-    int y = *(const int *)b;
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
 
-    if (x < y) return -1;
-    if (x > y) return 1;
-    return 0;
-}
+    printf("Enter array elements: ");
 
-
-bool containsDuplicate(int *nums, int numsSize) {
-    
-    qsort(nums, numsSize, sizeof(int), compare);
-
-  
-    for (int i = 1; i < numsSize; i++) {
-        if (nums[i] == nums[i - 1]) {
-            return true;
-        }
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &nums[i]);
     }
 
-    return false;
+
+    for(i = 0; i < n; i++)
+    {
+        for(int j = i + 1; j < n; j++)
+        {
+            if(nums[i] == nums[j])
+            {
+                duplicate = true;
+                break;
+            }
+        }
+
+        if(duplicate)
+            break;
+    }
+
+    if(duplicate)
+        printf("true - Duplicate found");
+    else
+        printf("false - No duplicate found");
+
+    return 0;
 }

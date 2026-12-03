@@ -1,23 +1,39 @@
+#include <stdio.h>
 
-#include <stdlib.h>
+int main()
+{
+    int nums[100], ans[100];
+    int n, i, right = 1;
 
-int* productExceptSelf(int* nums, int numsSize, int* returnSize) {
-    *returnSize = numsSize;
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
 
-    int* ans = malloc(numsSize * sizeof(int));
+    printf("Enter array elements: ");
 
-
-    ans[0] = 1;
-    for (int i = 1; i < numsSize; i++) {
-        ans[i] = ans[i - 1] * nums[i - 1];
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &nums[i]);
     }
 
+   
+    ans[0] = 1;
 
-    int right = 1;
-    for (int i = numsSize - 1; i >= 0; i--) {
+    for(i = 1; i < n; i++)
+    {
+        ans[i] = ans[i - 1] * nums[i - 1];
+    }
+    for(i = n - 1; i >= 0; i--)
+    {
         ans[i] = ans[i] * right;
         right = right * nums[i];
     }
 
-    return ans;
+    printf("Product except self: ");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("%d ", ans[i]);
+    }
+
+    return 0;
 }

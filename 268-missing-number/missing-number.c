@@ -27,5 +27,5 @@ int main()
 
     printf("Missing number: %d", missing);
 
-    return 0;
+    return (0);
 }

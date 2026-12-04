@@ -37,5 +37,5 @@ int main()
         printf("%d ", nums[i]);
     }
 
-    return 0;
+    return (0);
 }

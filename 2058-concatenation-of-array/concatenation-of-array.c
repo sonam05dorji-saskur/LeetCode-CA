@@ -26,5 +26,5 @@ int main()
         printf("%d ", ans[i]);
     }
 
-    return 0;
+    return (0);
 }
